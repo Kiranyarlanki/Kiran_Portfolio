@@ -73,3 +73,18 @@ if (topButton) {
   showTop();
   topButton.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
 }
+
+// The project cards and their demo links are also available without JavaScript.
+const projectFilters = document.querySelector('#projects .work-filters');
+if (projectFilters) {
+  const buttons = projectFilters.querySelectorAll('[data-filter]');
+  const cards = document.querySelectorAll('#projects [data-category]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    buttons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+    cards.forEach(card => {
+      card.hidden = filter !== 'all' && card.dataset.category !== filter;
+    });
+  }));
+  projectFilters.hidden = false;
+}
